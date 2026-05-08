@@ -52,7 +52,13 @@ export const signUp = async (req, res, next) => {
       success: true,
       message: "User created successfully",
       data: {
-        user: newUsers[0],
+        user: {
+          _id: newUsers[0]._id,
+          name: newUsers[0].name,
+          email: newUsers[0].email,
+          createdAt: newUsers[0].createdAt,
+          updatedAt: newUsers[0].updatedAt,
+        },
         token,
       },
     });
@@ -71,7 +77,7 @@ export const signIn = async (req, res, next) => {
     const user = await User.findOne({ email });
 
     if (!user) {
-      const error = new Error("User not found");
+      const error = new Error("Invalid email or password");
       error.status = 401;
       throw error;
     }
@@ -92,7 +98,13 @@ export const signIn = async (req, res, next) => {
       success: true,
       message: "User signed in successfully",
       data: {
-        user,
+        user: {
+          _id: user._id,
+          name: user.name,
+          email: user.email,
+          createdAt: user.createdAt,
+          updatedAt: user.updatedAt,
+        },
         token,
       },
     });
