@@ -7,7 +7,7 @@ const subscriptionSchema = new mongoose.Schema(
       required: [true, "Subscription name is required"],
       trim: true,
       minLength: 2,
-      mazLength: 100,
+      maxLength: 100,
     },
 
     price: {
@@ -91,7 +91,7 @@ const subscriptionSchema = new mongoose.Schema(
 );
 
 // Auto-calculate renewal date based on frequency
-subscriptionSchema.pre("save", function (next) {
+subscriptionSchema.pre("save", function () {
   if (!this.renewalDate) {
     const renewalPeriods = {
       daily: 1,
@@ -110,8 +110,6 @@ subscriptionSchema.pre("save", function (next) {
   if (this.renewalDate && this.renewalDate < new Date()) {
     this.status = "expired";
   }
-
-  next();
 });
 
 const Subscription = mongoose.model("Subscription", subscriptionSchema);
