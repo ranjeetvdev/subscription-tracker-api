@@ -1,3 +1,5 @@
+import mongoose from "mongoose";
+
 import Subscription from "../models/subscription.model.js";
 
 export const createSubscription = async (req, res, next) => {
@@ -21,6 +23,12 @@ export const createSubscription = async (req, res, next) => {
 
 export const getUserSubscriptionsById = async (req, res, next) => {
   try {
+    if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+      const error = new Error("Invalid user ID format");
+      error.statusCode = 400;
+      throw error;
+    }
+    
     if (req.user._id.toString() !== req.params.id) {
       const error = new Error("Unauthorized access to subscriptions");
       error.status = 403;

@@ -1,3 +1,5 @@
+import mongoose from "mongoose";
+
 import User from "../models/user.model.js";
 
 export const getUsers = async (req, res, next) => {
@@ -18,6 +20,12 @@ export const getUsers = async (req, res, next) => {
 
 export const getUser = async (req, res, next) => {
   try {
+    if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+      const error = new Error("Invalid user ID format");
+      error.status = 400;
+      throw error;
+    }
+
     const user = await User.findById(req.params.id).select("-password");
 
     if (!user) {
